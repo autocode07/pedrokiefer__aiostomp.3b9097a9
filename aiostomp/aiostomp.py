@@ -296,16 +296,15 @@ class StompReader(asyncio.Protocol):
         self._transport.write(buf)
 
     def send_frame(self, command, headers=None, body=''):
-        headers = {} if headers is None else headers
-        buf = self._protocol.build_frame(command, headers, body)
-
-        if not self._transport:
-            raise StompDisconnectedError()
-
+        """TODO: Implement this function"""
+        if headers is None:
+            headers = {}
+    
+        buf = self._protocol.build_frame(command, headers=headers, body=body)
+        self._transport.write(buf)
+    
         if self._stats:
             self._stats.increment('sent_msg')
-
-        return self._transport.write(buf)
 
     def ack(self, frame):
         headers = {
