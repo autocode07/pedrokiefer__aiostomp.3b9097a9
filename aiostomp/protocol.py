@@ -43,29 +43,35 @@ class StompProtocol(object):
             pending_data = self._feed_data(pending_data)
 
     def _feed_data(self, data):
-
-        if data.startswith(self.HEART_BEAT) and not self._pending_parts:
-            self._frames_ready.append(Frame('HEARTBEAT', headers={}, body=''))
-            data = data[1:]
-
-            if not data:
-                return
-
+        """TODO: Implement this function"""
+        # Handle heartbeat
+        if data == self.HEART_BEAT:
+            self.logger.debug("Received heartbeat")
+            return None
+    
+        # Add data to pending parts
         self._pending_parts.append(data)
-
-        extra_data, partial_data = self._parse_data(
-                b''.join(self._pending_parts))
-
-        if partial_data:
-            self._pending_parts = [partial_data]
-        else:
+    
+        # Join all pending data
+        full_data = b''.join(self._pending_parts)
+    
+        # Try to parse the data
+        extra_data, remaining_data = self._parse_data(full_data)
+    
+        # If parsing was successful (we got some result)
+        if extra_data is not None or remaining_data is not None:
+            # Clear pending parts since we processed the data
             self._pending_parts = []
-
-        # Check if the frame is incomplete or has
-        # additional data
-        if extra_data:
-            self._pending_parts = []
+        
+            # If there's remaining data that couldn't be parsed, add it back to pending
+            if remaining_data:
+                self._pending_parts.append(remaining_data)
+        
+            # Return extra data for further processing
             return extra_data
+    
+        # If parsing failed, keep data in pending parts and return None
+        return None
 
     def _parse_data(self, data):
 
