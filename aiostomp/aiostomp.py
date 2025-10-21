@@ -323,14 +323,6 @@ class StompReader(asyncio.Protocol):
 
         return self.send_frame('NACK', headers)
 
-    def connection_made(self, transport):
-        logger.info("Connected")
-        super().connection_made(transport)
-
-        self._transport = transport
-
-        self.connect()
-
     def connection_lost(self, exc):
         logger.debug("connection lost")
 
