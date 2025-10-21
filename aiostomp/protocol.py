@@ -4,7 +4,7 @@ import logging
 from aiostomp.frame import Frame
 
 
-class StompProtocol(object):
+class StompProtocol():
 
     HEART_BEAT = b'\n'
     EOF = b'\x00'
