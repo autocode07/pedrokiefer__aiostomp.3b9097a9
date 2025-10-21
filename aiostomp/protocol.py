@@ -27,10 +27,8 @@ class StompProtocol(object):
             raise
 
     def _encode(self, value):
-        if isinstance(value, str):
-            return value.encode('utf-8')
-
-        return value
+        """TODO: Implement this function"""
+        pass
 
     def reset(self):
         self._pending_parts = []
