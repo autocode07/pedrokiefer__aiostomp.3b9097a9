@@ -57,9 +57,9 @@ class StompProtocol(object):
                 b''.join(self._pending_parts))
 
         if partial_data:
-            self._pending_parts = [partial_data]
-        else:
             self._pending_parts = []
+        else:
+            self._pending_parts = [partial_data]
 
         # Check if the frame is incomplete or has
         # additional data
