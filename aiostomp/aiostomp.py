@@ -105,13 +105,6 @@ class AioStomp:
 
         self._on_error = error_handler
 
-    async def connect(self, username=None, password=None):
-        logger.debug('connect')
-        self._username = username
-        self._password = password
-
-        await self._reconnect()
-
     def _resubscribe_queues(self):
         for subscription in self._subscriptions.values():
             self._protocol.subscribe(subscription)
@@ -185,24 +178,6 @@ class AioStomp:
         if not self._is_retrying:
             logger.info('Connection lost, will retry.')
             asyncio.ensure_future(self._reconnect(), loop=self._loop)
-
-    def subscribe(self, destination, ack='auto', extra_headers=None, handler=None):
-        extra_headers = {} if extra_headers is None else extra_headers
-        self._last_subscribe_id += 1
-
-        subscription = Subscription(
-            destination=destination,
-            id=self._last_subscribe_id,
-            ack=ack,
-            extra_headers=extra_headers,
-            handler=handler)
-
-        self._subscriptions[str(self._last_subscribe_id)] = subscription
-
-        if self._connected:
-            self._protocol.subscribe(subscription)
-
-        return subscription
 
     def unsubscribe(self, subscription):
         subscription_id = str(subscription.id)
