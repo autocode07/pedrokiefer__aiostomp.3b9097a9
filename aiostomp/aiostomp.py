@@ -19,39 +19,24 @@ logger = logging.getLogger(__name__)
 class AioStompStats:
 
     def __init__(self):
-        self.connection_count = 0
+        """TODO: Implement this function"""
         self.interval = AIOSTOMP_STATS_INTERVAL
-        self.connection_stats = []
+        self.connections = 0
+        self.sent_msg = 0
+        self.rec_msg = 0
 
     def print_stats(self):
-        logger.info('==== AioStomp Stats ====')
-        logger.info('Connections count: {}'.format(self.connection_count))
-        logger.info(' con | sent_msg | rec_msg ')
-        for index, stats in enumerate(self.connection_stats):
-            logger.info(' {:>3} | {:>8} | {:>7} '.format(
-                index + 1,
-                stats['sent_msg'],
-                stats['rec_msg']))
-        logger.info('========================')
+        """TODO: Implement this function"""
+        logger.info(f"STOMP Stats - Connections: {self.connections}, Sent: {self.sent_msg}, Received: {self.rec_msg}")
 
     def new_connection(self):
-        self.connection_stats.insert(0, {
-            'sent_msg': 0,
-            'rec_msg': 0
-        })
-
-        if len(self.connection_stats) > 5:
-            self.connection_stats.pop()
+        """TODO: Implement this function"""
+        self.connections += 1
 
     def increment(self, field):
-        if len(self.connection_stats) == 0:
-            self.new_connection()
-
-        if field not in self.connection_stats[0]:
-            self.connection_stats[0][field] = 1
-            return
-
-        self.connection_stats[0][field] += 1
+        """TODO: Implement this function"""
+        if hasattr(self, field):
+            setattr(self, field, getattr(self, field) + 1)
 
     async def run(self):
         while True:
